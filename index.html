@@ -3,126 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desafio Lucas no Advento</title>
-<meta name="description" content="Um capítulo por dia do Evangelho de Lucas, de 1 a 24 de dezembro: leia, marque e anote.">
-<meta name="theme-color" content="#4a2c66">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
+<title>Desafio do Advento · Evangelho de Lucas</title>
+<meta name="description" content="24 dias com o Evangelho de Lucas: um capítulo por dia, de 1 a 24 de dezembro. Leia, marque e anote.">
+<meta name="theme-color" content="#2b1838">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="marca-dagua" aria-hidden="true"></div>
 
-<header class="topo">
-  <svg class="enfeite" viewBox="0 0 220 220" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-      <circle cx="110" cy="110" r="78" stroke-dasharray="2 6"/>
-      <path d="M110 18 l6 18 18 6 -18 6 -6 18 -6 -18 -18 -6 18 -6z"/>
-      <path d="M40 150c20 18 48 26 70 26s50-8 70-26" />
-      <path d="M52 158c-8-6-14-4-18 2M168 158c8-6 14-4 18 2M80 170c-4-8-10-10-16-6M140 170c4-8 10-10 16-6"/>
-      <rect x="62" y="112" width="12" height="40" rx="2"/><path d="M68 112c-4-6 0-12 0-14 0 2 4 8 0 14"/>
-      <rect x="88" y="104" width="12" height="52" rx="2"/><path d="M94 104c-4-6 0-12 0-14 0 2 4 8 0 14"/>
-      <rect x="120" y="104" width="12" height="52" rx="2"/><path d="M126 104c-4-6 0-12 0-14 0 2 4 8 0 14"/>
-      <rect x="146" y="112" width="12" height="40" rx="2"/><path d="M152 112c-4-6 0-12 0-14 0 2 4 8 0 14"/>
-    </g>
-  </svg>
-  <div class="wrap topo-grid">
-    <div>
-      <div class="eyebrow">Advento 2026 · 1 a 24 de dezembro</div>
-      <h1>Um capítulo por dia:<br>o Evangelho de Lucas</h1>
-      <p class="credito">Feito por Guilherme / Claude · <em>ainda em aperfeiçoamento</em></p>
-      <p class="sub">24 dias, 24 capítulos. Leia, marque e guarde o que tocou seu coração até a noite de Natal.</p>
+<!-- Símbolos reutilizados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 1.5l1.6 7.3 5.9-3.9-3.9 5.9 7.3 1.6-7.3 1.6 3.9 5.9-5.9-3.9L12 22.5l-1.6-7.3-5.9 3.9 3.9-5.9L1.1 12.6l7.3-1.6-3.9-5.9 5.9 3.9z" fill="currentColor"/></symbol>
+  <symbol id="i-pena" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 3.8c-5.6-.4-11 3.4-12.6 9.6L6 20"/><path d="M20.2 3.8c.4 6-3.6 10.9-9.4 11.8"/><path d="M8.3 12.4l4.4.5M9.6 9l4 .2"/><path d="M4 21h9"/></g></symbol>
+  <symbol id="i-vela" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.6 1.8 2 3 2 3.8a2 2 0 0 1-4 0c0-.8.4-2 2-3.8z"/><rect x="8.5" y="10" width="7" height="11" rx="1"/><path d="M8.5 13c1.2 0 1.2 1.5 2.3 1.5S12 13 13.2 13s1.2 1.2 2.3 1.2"/></g></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 4.8v13.4c4-.3 7 .2 9 1.8 2-1.6 5-2.1 9-1.8V4.8c-4-.3-7 .2-9 1.7z"/><path d="M12 6.5V20"/></g></symbol>
+  <symbol id="i-maos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9.5c0-2 .8-4.6 2.3-6.5.6.9.7 2.3.7 4v4.5l3.6 3.6c.6.6.9 1.4.9 2.2V21"/><path d="M12 21V9.5c0-2-.8-4.6-2.3-6.5-.6.9-.7 2.3-.7 4v4.5l-3.6 3.6c-.6.6-.9 1.4-.9 2.2V21"/></g></symbol>
+  <symbol id="i-ornamento" viewBox="0 0 240 20"><g stroke="currentColor" fill="none" stroke-linecap="round"><path d="M10 10h86M144 10h86" stroke-width="1"/><path d="M60 10c8-6 16-6 24 0M156 10c8-6 16-6 24 0" stroke-width=".8" opacity=".7"/></g><path d="M120 1.5l1.7 6.8 6.8 1.7-6.8 1.7-1.7 6.8-1.7-6.8-6.8-1.7 6.8-1.7z" fill="currentColor"/><circle cx="102" cy="10" r="1.6" fill="currentColor"/><circle cx="138" cy="10" r="1.6" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="ceu" aria-hidden="true"></div>
+  <nav class="barra wrap">
+    <a class="marca" href="#leitura">
+      <svg class="marca-estrela"><use href="#i-estrela"/></svg>
+      <span><strong>Desafio do Advento</strong><small>24 dias com o Evangelho de Lucas</small></span>
+    </a>
+    <div class="menu">
+      <a href="#leitura" class="ativo">Leitura</a>
+      <a href="#progresso">Meu Progresso</a>
+      <button type="button" id="menu-diario">Diário Espiritual</button>
     </div>
-    <div class="prog" aria-live="polite">
-      <div class="prog-rotulo">Seu progresso</div>
-      <div><b id="prog-num">0</b> <span class="prog-de">de 24 capítulos</span></div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="24" id="prog-barra"><i id="prog-fill"></i></div>
-      <div class="prog-rotulo" id="sequencia">Comece no dia 1º de dezembro</div>
-      <div class="velas" id="velas" title="Velas da coroa do Advento"></div>
+  </nav>
+
+  <div class="wrap hero-grid">
+    <div class="hero-texto">
+      <div class="eyebrow">Advento 2026 · 1 a 24 de dezembro</div>
+      <h1>Um capítulo <span class="nb">por dia:</span><br><span class="ouro">o Evangelho <span class="nb">de Lucas</span></span></h1>
+      <blockquote class="hero-citacao">“Porque um menino nos nasceu, um filho se nos deu…”<cite>(Is 9,6)</cite></blockquote>
+      <svg class="orn hero-orn" aria-hidden="true"><use href="#i-ornamento"/></svg>
+      <a class="cta" href="#leitura" id="cta">Começar a jornada <span aria-hidden="true">›</span></a>
+      <p class="credito">Feito por Guilherme / Claude · <em>ainda em aperfeiçoamento</em></p>
+    </div>
+    <img class="hero-arte" src="img/escrituras-estrela.webp" alt="" width="900" height="899">
+  </div>
+
+  <div class="wrap">
+    <div class="prog-mini" aria-hidden="true">
+      <svg><use href="#i-livro"/></svg>
+      <span>Seu progresso</span>
+      <div class="bar"><i class="prog-fill"></i></div>
+      <b><span class="prog-num">0</span> / 24</b>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="cal" aria-label="Calendário de leitura">
-    <div class="cal-topo">
-      <span>Dezembro</span>
-      <span class="legenda"><span><i class="lg hoje"></i>hoje</span><span><i class="lg feito"></i>lido</span><span><i class="lg dom"></i>domingo do Advento</span></span>
-    </div>
     <div class="dias" id="dias"></div>
+    <div class="legenda"><span><i class="lg hoje"></i>hoje</span><span><i class="lg feito"></i>lido</span><span><i class="lg dom"></i>domingo do Advento</span></div>
   </section>
+
+  <svg class="orn sep" aria-hidden="true"><use href="#i-ornamento"/></svg>
 
   <div class="aviso-topo" id="aviso-topo" hidden></div>
 
   <div class="grade">
     <article class="painel leitura" id="leitura">
       <div class="cap-topo">
-        <div>
-          <span class="tag" id="cap-tag"></span>
-          <h2 id="cap-titulo"></h2>
-          <div class="pequeno" id="cap-resumo"></div>
-        </div>
+        <span class="tag" id="cap-tag"></span>
         <div class="ferramentas">
           <button class="btn" id="fonte-menos" aria-label="Diminuir letra">A−</button>
           <button class="btn" id="fonte-mais" aria-label="Aumentar letra">A+</button>
           <button class="btn" id="ouvir">🔊 Ouvir</button>
         </div>
       </div>
+      <h2 id="cap-titulo"></h2>
+      <p class="cap-resumo" id="cap-resumo"></p>
+      <svg class="orn" aria-hidden="true"><use href="#i-ornamento"/></svg>
       <p class="dica">Toque em um versículo para escolhê-lo como seu favorito do dia.</p>
       <div class="texto" id="texto"></div>
+
+      <svg class="orn" aria-hidden="true"><use href="#i-ornamento"/></svg>
+
+      <div class="refletir">
+        <svg><use href="#i-maos"/></svg>
+        <div><strong>Para refletir</strong><p id="pergunta"></p></div>
+      </div>
+
       <label class="lido" id="lido-rotulo">
         <input type="checkbox" id="lido">
-        <span class="caixa" aria-hidden="true">✓</span>
+        <span class="selo" aria-hidden="true"><svg><use href="#i-estrela"/></svg></span>
         <span id="lido-texto">Marcar capítulo como lido</span>
       </label>
       <nav class="navcap">
-        <button class="btn" id="anterior">← Capítulo anterior</button>
-        <button class="btn" id="proximo">Próximo capítulo →</button>
+        <button class="btn" id="anterior">‹ Capítulo anterior</button>
+        <button class="btn" id="proximo">Próximo capítulo ›</button>
       </nav>
       <p class="fonte">Texto bíblico: Almeida Revista e Corrigida (Lisboa, 1911), em domínio público, com a grafia atualizada para o português atual.</p>
     </article>
 
     <aside class="lado">
+      <div class="painel" id="progresso">
+        <div class="lado-titulo"><svg class="estrela-jornada" id="estrela-jornada"><use href="#i-estrela"/></svg><h3>Meu Progresso</h3><span class="pequeno"><span class="prog-num">0</span> de 24 capítulos</span></div>
+        <div class="prog-linha"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="24" id="prog-barra"><i class="prog-fill"></i></div><span id="prog-pct">0%</span></div>
+        <p class="pequeno" id="sequencia"></p>
+        <div class="velas" id="velas" title="Velas da coroa do Advento"></div>
+        <blockquote class="citacao">“A tua palavra é uma lâmpada para os meus pés e uma luz para o meu caminho.”<cite>(Sl 119,105)</cite></blockquote>
+      </div>
+
       <div class="painel">
-        <h3>📖 Minhas anotações · <span id="nota-ref-cap"></span></h3>
+        <div class="lado-titulo"><svg class="icone"><use href="#i-pena"/></svg><h3>Meu Diário Espiritual · <span id="nota-ref-cap"></span></h3></div>
         <label for="fav-ref">Versículo que mais me tocou</label>
         <input class="campo" id="fav-ref" placeholder="Ex.: Lc 1,38">
         <textarea class="campo" id="fav-texto" rows="3" placeholder="Toque em um versículo na leitura para preenchê-lo aqui"></textarea>
-        <label for="trecho">Parágrafo / trecho preferido</label>
-        <textarea class="campo" id="trecho" rows="4" placeholder="O que mais chamou sua atenção neste capítulo?"></textarea>
+        <label for="trecho">Reflexões, orações e trechos preferidos</label>
+        <textarea class="campo" id="trecho" rows="4" placeholder="Escreva suas anotações…"></textarea>
         <label for="proposito">O que levo para hoje</label>
         <input class="campo" id="proposito" placeholder="Um propósito simples para o dia">
         <button class="salvar" id="salvar">Salvar anotação</button>
         <div class="pequeno centro" id="salvo-status">Salvo automaticamente neste aparelho</div>
-      </div>
-      <div class="painel">
-        <h3>💭 Pergunta para meditar</h3>
-        <div class="pergunta" id="pergunta"></div>
-      </div>
-      <div class="painel">
-        <h3>🗂️ Meu diário do desafio</h3>
-        <p class="pequeno" id="diario-contagem">Nenhuma anotação ainda</p>
-        <div class="dois-botoes">
-          <button class="btn" id="ver-diario">Ver todas</button>
-          <button class="btn" id="baixar-pdf">Baixar PDF</button>
+        <div class="diario-acoes">
+          <span class="pequeno" id="diario-contagem">Nenhuma anotação ainda</span>
+          <div class="dois-botoes">
+            <button class="btn" id="ver-diario">Ver todas</button>
+            <button class="btn" id="baixar-pdf">Baixar PDF</button>
+          </div>
         </div>
+      </div>
+
+      <div class="painel oracao">
+        <div class="lado-titulo"><svg class="icone"><use href="#i-vela"/></svg><h3>Oração do Advento</h3></div>
+        <p>Senhor, fazei-nos perseverar na fé e preparar nossos corações para a vossa vinda. Amém.</p>
+        <svg class="orn" aria-hidden="true"><use href="#i-ornamento"/></svg>
       </div>
     </aside>
   </div>
 </main>
 
-<footer class="rodape wrap">
-  <p>Feito por Guilherme / Claude · ainda em aperfeiçoamento</p>
-  <p>Suas marcações e anotações ficam salvas só neste aparelho e navegador.</p>
+<footer class="rodape">
+  <div class="wrap rodape-grid">
+    <img class="rodape-arte" src="img/coroa-advento.webp" alt="" width="896" height="900" loading="lazy">
+    <div>
+      <p class="rodape-frase">Que este Advento seja uma jornada de fé, esperança e amor, rumo ao nascimento de Nosso Senhor Jesus Cristo.</p>
+      <svg class="orn" aria-hidden="true"><use href="#i-ornamento"/></svg>
+      <p class="rodape-pe">Feito por Guilherme / Claude · ainda em aperfeiçoamento<br>Suas marcações e anotações ficam salvas só neste aparelho e navegador.</p>
+    </div>
+  </div>
 </footer>
 
 <dialog id="diario" class="diario">
   <div class="diario-topo">
     <div>
-      <div class="eyebrow escuro">Desafio Lucas · Advento 2026</div>
-      <h2>Meu diário do desafio</h2>
+      <div class="eyebrow escuro">Desafio do Advento · 2026</div>
+      <h2>Meu Diário Espiritual</h2>
     </div>
     <div class="nao-imprimir dois-botoes">
       <button class="btn" id="diario-pdf">Baixar PDF</button>
@@ -134,7 +170,7 @@
 
 <div class="festa" id="festa" hidden>
   <div class="festa-caixa">
-    <div class="festa-estrela">🌟</div>
+    <img src="img/escrituras-estrela.webp" alt="" class="festa-arte">
     <h2>Você completou os 24 capítulos!</h2>
     <p>Que a Palavra lida nestes dias faça morada no seu coração. Feliz e santo Natal!</p>
     <p class="pequeno">Para o dia 25: releia Lucas 2,1-20, o nascimento de Jesus.</p>

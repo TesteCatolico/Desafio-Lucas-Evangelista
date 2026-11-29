@@ -13,7 +13,8 @@ Feito por Guilherme / Claude · ainda em aperfeiçoamento.
 | `app.js` | Checklist, anotações, leitura em voz alta, diário |
 | `dados/lucas.js` | Texto dos 24 capítulos |
 | `dados/dias.js` | Resumo e pergunta para meditar de cada dia (fácil de editar) |
-| `img/marca-dagua.png` | (opcional) Ilustração de fundo. Basta salvar a imagem com esse nome |
+| `img/escrituras-estrela.webp` | Ilustração do topo: Escrituras e Estrela de Belém |
+| `img/coroa-advento.webp` | Ilustração do rodapé: Coroa do Advento |
 
 O site é só HTML, CSS e JavaScript: não precisa instalar nada. Para testar, abra o `index.html` no navegador.
 
@@ -28,7 +29,8 @@ Almeida Revista e Corrigida, Lisboa, 1911, em domínio público (transcrição d
 estruturada em https://github.com/mazza/biblia-arc1911, CC0). A grafia de 1911 ("Christo", "n'aquelles")
 foi atualizada para a ortografia atual. As palavras da tradução não foram alteradas.
 
-## Marca d'água
+## Identidade visual
 
-Salve a imagem como `img/marca-dagua.png`. Ela aparece bem clarinha (7% de opacidade) atrás do conteúdo.
-Para deixar mais forte ou mais fraca, mude `opacity:.07` em `.marca-dagua` no `estilo.css`.
+Segue o guia visual do desafio: roxo `#593875`, dourado `#D2B36D`, marfim `#F7F3ED`, lilás `#DCD2E5` e texto `#665E57`,
+fontes Cormorant Garamond e EB Garamond. As cores ficam no começo do `estilo.css`.
+Os dias concluídos aparecem em verde no calendário.

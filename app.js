@@ -49,13 +49,17 @@
   }
   function renderProgresso() {
     var n = totalLidos();
-    $('prog-num').textContent = n;
-    $('prog-fill').style.width = (n / 24 * 100) + '%';
+    Array.prototype.forEach.call(document.querySelectorAll('.prog-num'), function (e) { e.textContent = n; });
+    Array.prototype.forEach.call(document.querySelectorAll('.prog-fill'), function (e) { e.style.width = (n / 24 * 100) + '%'; });
+    $('prog-pct').textContent = Math.round(n / 24 * 100) + '%';
+    // A estrela cresce ao longo da jornada (dias 1, 6, 12, 18 e 24)
+    var nivel = n >= 24 ? 1.45 : n >= 18 ? 1.3 : n >= 12 ? 1.18 : n >= 6 ? 1.08 : 0.92;
+    $('estrela-jornada').style.transform = 'scale(' + nivel + ') rotate(' + (n * 3.75) + 'deg)';
     $('prog-barra').setAttribute('aria-valuenow', n);
     var s = sequencia();
     var txt;
     if (HOJE < 1) { var f = diasParaComecar(); txt = f === 1 ? 'Começa amanhã, 1º de dezembro!' : 'Começa em ' + f + ' dias, terça, 1º de dezembro'; }
-    else if (n === 24) txt = '🌟 Desafio completo!';
+    else if (n === 24) txt = '✨ Jornada completa!';
     else if (s > 0) txt = '🔥 ' + s + (s === 1 ? ' dia seguido' : ' dias seguidos');
     else txt = 'Leia o capítulo de hoje para começar sua sequência';
     $('sequencia').textContent = txt;
@@ -85,7 +89,7 @@
       if (i === sel) c += ' sel';
       var rot = SEMANA[w] + ', ' + i + ' de dezembro: Lucas ' + i + (estado.lidos[i] ? ', lido' : '');
       html += '<button class="' + c + '" data-dia="' + i + '" aria-label="' + rot + '"' + (i === sel ? ' aria-current="date"' : '') + '>' +
-        SEMANA_CURTA[w] + '<strong>' + i + '</strong>' + (i === 24 ? 'Lc 24 🌟' : 'Lc ' + i) + '</button>';
+        SEMANA_CURTA[w] + '<strong>' + i + '</strong><span class="lc">Lc ' + i + '</span></button>';
     }
     $('dias').innerHTML = html;
   }
@@ -108,21 +112,21 @@
   function renderLeitura() {
     var cap = sel;
     var data = new Date(ANO, MES, cap);
-    $('cap-tag').textContent = 'Dia ' + cap + ' · ' + SEMANA[data.getDay()] + ', ' + cap + '/12';
+    $('cap-tag').textContent = 'Dia ' + cap + ' · ' + SEMANA[data.getDay()] + ', ' + cap + ' de dezembro';
     $('cap-titulo').textContent = 'Lucas, capítulo ' + cap;
-    $('cap-resumo').textContent = window.DIAS[cap - 1].resumo + ' · ~' + minutosLeitura(cap) + ' min de leitura';
+    $('cap-resumo').textContent = window.DIAS[cap - 1].resumo + ' · cerca de ' + minutosLeitura(cap) + ' min de leitura';
     $('nota-ref-cap').textContent = 'Lc ' + cap;
     $('pergunta').textContent = window.DIAS[cap - 1].pergunta;
 
     var nota = estado.notas[cap] || {};
-    var html = '', aberto = false;
+    var html = '', aberto = false, primeiro = true;
     window.LUCAS[cap - 1].forEach(function (x) {
       if (x.h) {
         if (aberto) html += '</p>';
-        html += '<h4>' + escapar(x.h) + '</h4><p>';
-        aberto = true;
+        html += '<h4>' + escapar(x.h) + '</h4><p' + (primeiro ? ' class="abre"' : '') + '>';
+        aberto = true; primeiro = false;
       } else {
-        if (!aberto) { html += '<p>'; aberto = true; }
+        if (!aberto) { html += '<p' + (primeiro ? ' class="abre"' : '') + '>'; aberto = true; primeiro = false; }
         html += '<span class="vs' + (nota.favV === x.v ? ' fav' : '') + '" data-v="' + x.v + '" tabindex="0" role="button"><sup>' + x.v + '</sup>' + escapar(x.t) + '</span> ';
       }
     });
@@ -267,7 +271,7 @@
       var n = estado.notas[i];
       if (!temConteudo(n)) continue;
       var data = new Date(ANO, MES, i);
-      html += '<div class="entrada"><h4>Lucas ' + i + '<small>' + SEMANA[data.getDay()] + ', ' + i + '/12' + (estado.lidos[i] ? ' · ✓ lido' : '') + '</small></h4>';
+      html += '<div class="entrada"><h4>Lucas ' + i + '<small>' + SEMANA[data.getDay()] + ', ' + i + '/12' + (estado.lidos[i] ? ' · lido em ' + new Date(estado.lidos[i]).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '') + '</small></h4>';
       if (n.favRef || n.favTexto) html += '<div class="rot">Versículo que mais me tocou' + (n.favRef ? ' · ' + escapar(n.favRef) : '') + '</div>' + (n.favTexto ? '<blockquote>' + escapar(n.favTexto) + '</blockquote>' : '');
       if (n.trecho) html += '<div class="rot">Trecho preferido</div><p>' + escapar(n.trecho) + '</p>';
       if (n.proposito) html += '<div class="rot">O que levo para hoje</div><p>' + escapar(n.proposito) + '</p>';
@@ -290,6 +294,7 @@
   }
   window.addEventListener('afterprint', function () { document.body.classList.remove('imprimindo'); });
   $('ver-diario').addEventListener('click', abrirDiario);
+  $('menu-diario').addEventListener('click', abrirDiario);
   $('diario-fechar').addEventListener('click', fecharDiario);
   $('baixar-pdf').addEventListener('click', imprimirDiario);
   $('diario-pdf').addEventListener('click', imprimirDiario);
