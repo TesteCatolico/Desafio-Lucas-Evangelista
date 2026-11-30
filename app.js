@@ -301,6 +301,24 @@
   $('festa-fechar').addEventListener('click', function () { $('festa').hidden = true; });
   $('festa-diario').addEventListener('click', function () { $('festa').hidden = true; abrirDiario(); });
 
+  /* ---------- App no celular ---------- */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  (function dicaInstalar() {
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var instalado = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    var fechada = false;
+    try { fechada = localStorage.getItem(CHAVE + '-dica') === '1'; } catch (e) {}
+    if (!ios || instalado || fechada) return;
+    $('dica-app').hidden = false;
+    $('dica-fechar').addEventListener('click', function () {
+      $('dica-app').hidden = true;
+      try { localStorage.setItem(CHAVE + '-dica', '1'); } catch (e) {}
+    });
+  })();
+
   /* ---------- Início ---------- */
   aplicarFonte();
   renderProgresso();

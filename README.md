@@ -34,3 +34,11 @@ foi atualizada para a ortografia atual. As palavras da tradução não foram alt
 Segue o guia visual do desafio: roxo `#593875`, dourado `#D2B36D`, marfim `#F7F3ED`, lilás `#DCD2E5` e texto `#665E57`,
 fontes Cormorant Garamond e EB Garamond. As cores ficam no começo do `estilo.css`.
 Os dias concluídos aparecem em verde no calendário.
+
+## App no celular
+
+O site funciona como app: no iPhone, Safari → Compartilhar → **Adicionar à Tela de Início**; no Android, o Chrome oferece "Instalar app".
+Os arquivos `manifest.webmanifest` (nome e ícone) e `sw.js` (funcionamento sem internet) cuidam disso.
+Ao alterar o site, aumente a `VERSAO` no começo do `sw.js` (por exemplo, `advento-v2`), para que os aparelhos baixem a versão nova.
+
+Atenção: no iPhone, o app da tela de início guarda as marcações separadas do Safari.

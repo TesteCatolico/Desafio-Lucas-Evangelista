@@ -39,7 +39,7 @@ img{height:auto;max-width:100%}
     radial-gradient(1px 1px at 93% 58%,#fff 50%,transparent 51%),
     radial-gradient(1px 1px at 8% 80%,#fff 50%,transparent 51%),
     radial-gradient(1.2px 1.2px at 36% 88%,#f7e6b5 50%,transparent 51%);}
-.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:14px;border-bottom:1px solid rgba(210,179,109,.22);position:relative;z-index:2}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:14px;border-bottom:1px solid rgba(210,179,109,.22);position:relative;z-index:2}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
 .marca-estrela{width:34px;height:34px;color:var(--dourado);flex:none}
 .marca span{display:flex;flex-direction:column;border-left:1px solid rgba(210,179,109,.4);padding-left:12px;line-height:1.15}
@@ -66,6 +66,16 @@ h1 .ouro{color:var(--dourado)}
 .hero-arte{width:100%;max-width:520px;justify-self:center;filter:drop-shadow(0 0 30px rgba(236,200,120,.25))}
 
 .prog-mini{display:none}
+
+/* ---------- Dica para instalar no iPhone ---------- */
+.dica-app{display:flex;gap:12px;align-items:flex-start;max-width:1148px;margin:16px auto 0;width:calc(100% - 32px);background:#fff;border:1px solid var(--dourado);border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(89,56,117,.12)}
+.dica-app[hidden]{display:none}
+.dica-app img{border-radius:10px;flex:none}
+.dica-app p{font-size:15.5px;line-height:1.4;color:var(--texto);flex:1}
+.dica-app strong{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--roxo-tinta)}
+.dica-app em{font-style:normal;color:var(--roxo-tinta);font-weight:600}
+.ic-compartilhar{display:inline-block;color:#1a73e8;font-weight:700}
+.dica-app button{background:none;border:0;font-size:16px;color:var(--texto);padding:2px 4px}
 
 /* ---------- Calendário ---------- */
 main.wrap{padding-top:28px}
@@ -171,7 +181,7 @@ label + textarea.campo{margin-top:0}
 .oracao .orn{margin:12px auto 0;width:160px}
 
 /* ---------- Rodapé ---------- */
-.rodape{background:radial-gradient(ellipse at 20% 0%,#5d3a7c,var(--roxo-esc) 70%);color:#efe7f5;padding:26px 0 30px;margin-top:10px}
+.rodape{background:radial-gradient(ellipse at 20% 0%,#5d3a7c,var(--roxo-esc) 70%);color:#efe7f5;padding:26px 0 calc(30px + env(safe-area-inset-bottom));margin-top:10px}
 .rodape-grid{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:center}
 .rodape-arte{width:100%;filter:drop-shadow(0 0 18px rgba(236,200,120,.25))}
 .rodape-frase{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;line-height:1.35;text-align:center;color:#f3ead9}
