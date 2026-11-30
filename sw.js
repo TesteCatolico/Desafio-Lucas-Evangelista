@@ -1,5 +1,5 @@
 /* Funcionamento sem internet. Ao mudar arquivos do site, aumente a VERSAO. */
-var VERSAO = 'advento-v1';
+var VERSAO = 'advento-v2';
 var ARQUIVOS = [
   './', 'index.html', 'estilo.css', 'app.js', 'dados/lucas.js', 'dados/dias.js',
   'img/escrituras-estrela.webp', 'img/coroa-advento.webp', 'img/icone-180.png', 'manifest.webmanifest'
