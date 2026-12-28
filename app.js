@@ -261,8 +261,9 @@
 
   /* ---------- Diário ---------- */
   function temConteudo(n) { return n && (n.favRef || n.favTexto || n.trecho || n.proposito); }
+  function contarAnotacoes() { var n = 0; for (var i = 1; i <= 24; i++) if (temConteudo(estado.notas[i])) n++; return n; }
   function renderDiarioContagem() {
-    var n = 0; for (var i = 1; i <= 24; i++) if (temConteudo(estado.notas[i])) n++;
+    var n = contarAnotacoes();
     $('diario-contagem').textContent = n === 0 ? 'Nenhuma anotação ainda' : n === 1 ? '1 anotação salva' : n + ' anotações salvas';
   }
   function htmlDiario() {
@@ -294,7 +295,7 @@
     var lidos = totalLidos();
     $('impressao').innerHTML =
       '<div class="imp-topo"><div class="eyebrow escuro">Desafio do Advento · 1 a 24 de dezembro de 2026</div>' +
-      '<h1>Meu Diário Espiritual</h1><p>24 dias com o Evangelho de Lucas · ' + lidos + (lidos === 1 ? ' capítulo lido' : ' capítulos lidos') + '</p></div>' +
+      '<h1>Meu Diário Espiritual</h1><p>24 dias com o Evangelho de Lucas · ' + lidos + (lidos === 1 ? ' capítulo lido' : ' capítulos lidos') + ' · ' + contarAnotacoes() + ' anotações</p></div>' +
       (htmlDiario() || '<p class="vazio">Nenhuma anotação ainda.</p>');
     fecharDiario();
     document.body.classList.add('imprimindo');
@@ -311,7 +312,17 @@
 
   /* ---------- App no celular ---------- */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    var tinhaControle = !!navigator.serviceWorker.controller, recarregou = false;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        // Ao voltar para o app, procura uma versão nova do site.
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) reg.update().catch(function () {}); });
+      }).catch(function () {});
+    });
+    // Quando uma versão nova assume, recarrega uma vez para usá-la.
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (tinhaControle && !recarregou) { recarregou = true; location.reload(); }
+    });
   }
   (function dicaInstalar() {
     var ua = navigator.userAgent;
