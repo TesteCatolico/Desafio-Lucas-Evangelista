@@ -248,9 +248,16 @@ label + textarea.campo{margin-top:0}
   .prog-mini > span{display:none}
 }
 
+/* ---------- PDF do diário ---------- */
+.impressao{display:none}
 @media print{
-  body{background:#fff}
-  body.imprimindo > *:not(#diario){display:none !important}
-  body.imprimindo #diario{display:block;position:static;box-shadow:none;width:auto;max-height:none;padding:0;border-radius:0;background:#fff}
+  @page{margin:16mm 14mm}
+  html,body{background:#fff !important;height:auto !important;overflow:visible !important}
+  body.imprimindo > *:not(#impressao){display:none !important}
+  body.imprimindo #impressao{display:block;color:var(--roxo-tinta)}
+  .imp-topo{text-align:center;border-bottom:1px solid var(--linha);padding-bottom:12px;margin-bottom:4px}
+  .imp-topo h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;margin:6px 0 2px;color:var(--roxo-tinta)}
+  .imp-topo p{font-style:italic;color:var(--texto)}
+  .entrada{break-inside:avoid;page-break-inside:avoid}
   .nao-imprimir{display:none !important}
 }

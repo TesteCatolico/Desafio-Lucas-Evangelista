@@ -265,7 +265,7 @@
     var n = 0; for (var i = 1; i <= 24; i++) if (temConteudo(estado.notas[i])) n++;
     $('diario-contagem').textContent = n === 0 ? 'Nenhuma anotação ainda' : n === 1 ? '1 anotação salva' : n + ' anotações salvas';
   }
-  function renderDiario() {
+  function htmlDiario() {
     var html = '';
     for (var i = 1; i <= 24; i++) {
       var n = estado.notas[i];
@@ -277,7 +277,10 @@
       if (n.proposito) html += '<div class="rot">O que levo para hoje</div><p>' + escapar(n.proposito) + '</p>';
       html += '</div>';
     }
-    $('diario-lista').innerHTML = html || '<p class="vazio">Suas anotações vão aparecer aqui conforme você for escrevendo.</p>';
+    return html;
+  }
+  function renderDiario() {
+    $('diario-lista').innerHTML = htmlDiario() || '<p class="vazio">Suas anotações vão aparecer aqui conforme você for escrevendo.</p>';
   }
   function abrirDiario() {
     renderDiario();
@@ -285,12 +288,17 @@
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
   function fecharDiario() { var d = $('diario'); if (d.close) d.close(); else d.removeAttribute('open'); }
+  // O PDF é montado numa área própria, fora da janela do diário, para sair sempre com todos os dias,
+  // seja qual for a rolagem da janela.
   function imprimirDiario() {
-    renderDiario();
-    var d = $('diario');
-    if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    var lidos = totalLidos();
+    $('impressao').innerHTML =
+      '<div class="imp-topo"><div class="eyebrow escuro">Desafio do Advento · 1 a 24 de dezembro de 2026</div>' +
+      '<h1>Meu Diário Espiritual</h1><p>24 dias com o Evangelho de Lucas · ' + lidos + (lidos === 1 ? ' capítulo lido' : ' capítulos lidos') + '</p></div>' +
+      (htmlDiario() || '<p class="vazio">Nenhuma anotação ainda.</p>');
+    fecharDiario();
     document.body.classList.add('imprimindo');
-    setTimeout(function () { window.print(); }, 50);
+    setTimeout(function () { window.print(); }, 80);
   }
   window.addEventListener('afterprint', function () { document.body.classList.remove('imprimindo'); });
   $('ver-diario').addEventListener('click', abrirDiario);
